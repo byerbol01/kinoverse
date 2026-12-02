@@ -326,6 +326,19 @@
         toggleFavorite(el.dataset.fav);
       });
     });
+
+    // Subtle 3D perspective tilt on card hover
+    $$('.media-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
   }
 
   function toggleFavorite(id) {
@@ -532,19 +545,28 @@
     frame();
   }
 
-  // Hero Shooting Stars + Golden Dust Canvas
+  // Hero Shooting Stars + Volumetric Light Rays + Golden Dust Canvas
   function initHeroCanvas() {
     const canvas = $('#heroCanvas');
     const ctx = canvas.getContext('2d');
     let w, h;
+    let rayTick = 0;
 
-    const embers = Array.from({ length: 48 }, () => ({
+    const embers = Array.from({ length: 56 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 1.9 + 0.5,
-      vx: (Math.random() - 0.5) * 0.00025,
-      vy: -Math.random() * 0.0004 - 0.0001,
-      a: Math.random() * 0.55 + 0.2
+      r: Math.random() * 2 + 0.5,
+      vx: (Math.random() - 0.5) * 0.00028,
+      vy: -Math.random() * 0.00042 - 0.00012,
+      a: Math.random() * 0.55 + 0.25
+    }));
+
+    const bokeh = Array.from({ length: 16 }, () => ({
+      x: Math.random(),
+      y: 0.48 + Math.random() * 0.45,
+      r: Math.random() * 22 + 10,
+      phase: Math.random() * Math.PI * 2,
+      hue: Math.random() > 0.4 ? '242, 210, 149' : '224, 79, 95'
     }));
 
     const meteors = [];
@@ -552,7 +574,7 @@
       meteors.push({
         x: Math.random() * 0.8 + 0.1,
         y: Math.random() * 0.35,
-        len: Math.random() * 110 + 70,
+        len: Math.random() * 120 + 80,
         vx: 0.0045 + Math.random() * 0.003,
         vy: 0.0022 + Math.random() * 0.0015,
         life: 1
@@ -560,7 +582,7 @@
     }
     setInterval(() => {
       if (meteors.length < 3) spawnMeteor();
-    }, 2600);
+    }, 2400);
 
     function resize() {
       w = canvas.width = canvas.offsetWidth;
@@ -570,7 +592,26 @@
     resize();
 
     function tick() {
+      rayTick += 0.008;
       ctx.clearRect(0, 0, w, h);
+
+      // Soft volumetric light beams across skyline
+      const beamX = w * (0.5 + Math.sin(rayTick) * 0.22);
+      const rayGrad = ctx.createRadialGradient(beamX, h * 0.15, 20, beamX, h * 0.35, w * 0.55);
+      rayGrad.addColorStop(0, 'rgba(242, 210, 149, 0.11)');
+      rayGrad.addColorStop(0.5, 'rgba(224, 79, 95, 0.04)');
+      rayGrad.addColorStop(1, 'rgba(8, 8, 10, 0)');
+      ctx.fillStyle = rayGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Twinkling warm city bokeh
+      bokeh.forEach((b) => {
+        const pulse = (Math.sin(rayTick * 2.2 + b.phase) * 0.5 + 0.5) * 0.08 + 0.02;
+        ctx.beginPath();
+        ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${b.hue}, ${pulse})`;
+        ctx.fill();
+      });
 
       embers.forEach((p) => {
         p.x += p.vx;
@@ -650,6 +691,22 @@
     const glow = $('#cursorGlow');
     glow.style.left = e.clientX + 'px';
     glow.style.top = e.clientY + 'px';
+
+    if (window.scrollY < window.innerHeight) {
+      const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+      const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        heroContent.style.transform = `translate3d(${-dx * 0.6}px, ${-dy * 0.6}px, 0)`;
+      }
+    }
+  });
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const pre = $('#preloader');
+      if (pre) pre.classList.add('done');
+    }, 550);
   });
 
   $('#searchToggleBtn').addEventListener('click', () => {
