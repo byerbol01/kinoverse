@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141838"/>
+      <stop offset="45%" stop-color="#5d386b"/>
+      <stop offset="72%" stop-color="#d87f68"/>
+      <stop offset="100%" stop-color="#1c1933"/>
+    </linearGradient>
+    <linearGradient id="comet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#a8e6ff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fff4c4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e59a74" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#141328"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#twilight)"/>
+  <!-- Stars -->
+  <circle cx="95" cy="95" r="2" fill="#fff" opacity="0.85"/>
+  <circle cx="195" cy="65" r="1.5" fill="#fff" opacity="0.7"/>
+  <circle cx="470" cy="110" r="2" fill="#fff" opacity="0.9"/>
+  <circle cx="520" cy="180" r="1.5" fill="#fff" opacity="0.65"/>
+  <!-- Comet Trail -->
+  <path d="M70 110 L435 285 L425 298 L65 122 Z" fill="url(#comet)"/>
+  <circle cx="432" cy="292" r="9" fill="#fff6d6"/>
+  <!-- Sea & Sun Reflection -->
+  <rect x="0" y="510" width="600" height="290" fill="url(#sea)"/>
+  <ellipse cx="300" cy="540" rx="130" ry="12" fill="#ffd9a0" opacity="0.45"/>
+  <ellipse cx="300" cy="575" rx="85" ry="7" fill="#ffd9a0" opacity="0.3"/>
+  <!-- Elevated Train Platform & Railing -->
+  <rect x="0" y="615" width="600" height="185" fill="#0d0d19"/>
+  <rect x="0" y="610" width="600" height="6" fill="#2c2b47"/>
+  <!-- Two Silhouettes looking at the horizon -->
+  <circle cx="255" cy="528" r="13" fill="#0a0a14"/>
+  <path d="M236 544 L274 544 L280 615 L230 615 Z" fill="#0a0a14"/>
+  <circle cx="335" cy="536" r="12" fill="#0a0a14"/>
+  <path d="M318 552 L352 552 L360 615 L312 615 Z" fill="#0a0a14"/>
+  <!-- Overhead Catenary Wire -->
+  <line x1="0" y1="455" x2="600" y2="430" stroke="#1e1c36" stroke-width="2"/>
+  <rect x="92" y="425" width="8" height="190" fill="#121124"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b060a"/>
+      <stop offset="55%" stop-color="#2a0d16"/>
+      <stop offset="100%" stop-color="#09070a"/>
+    </linearGradient>
+    <radialGradient id="eclipse" cx="50%" cy="38%" r="34%">
+      <stop offset="0%" stop-color="#070407"/>
+      <stop offset="56%" stop-color="#070407"/>
+      <stop offset="63%" stop-color="#ff4d5a"/>
+      <stop offset="76%" stop-color="#d69c4e" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#2a0d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#ff4d5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <circle cx="300" cy="300" r="240" fill="url(#eclipse)"/>
+  <!-- Distant mountains & pagoda silhouette -->
+  <path d="M0 640 L120 560 L250 610 L420 530 L600 620 L600 800 L0 800 Z" fill="#12080d"/>
+  <path d="M140 520 L300 495 L460 520 L435 538 L165 538 Z" fill="#090508"/>
+  <path d="M180 538 L420 538 L440 800 L160 800 Z" fill="#080407"/>
+  <!-- Lone Swordsman Silhouette -->
+  <path d="M286 435 C286 420 314 420 314 435 L324 510 L276 510 Z" fill="#050305"/>
+  <circle cx="300" cy="414" r="14" fill="#050305"/>
+  <path d="M275 438 L225 485 L245 496 L288 456 Z" fill="#050305"/>
+  <path d="M280 510 L262 630 L288 630 L300 545 L314 630 L338 630 L320 510 Z" fill="#050305"/>
+  <!-- Glowing Katana -->
+  <path d="M315 446 L485 322 L490 326 L320 454 Z" fill="url(#blade)"/>
+  <!-- Drifting Embers -->
+  <circle cx="150" cy="240" r="3" fill="#ff9f5a" opacity="0.9"/>
+  <circle cx="445" cy="210" r="2.5" fill="#ffd27d" opacity="0.8"/>
+  <circle cx="210" cy="380" r="2" fill="#ff4d5a" opacity="0.85"/>
+  <circle cx="410" cy="460" r="3.5" fill="#ffb86c" opacity="0.75"/>
+  <circle cx="120" cy="490" r="2" fill="#ffd27d" opacity="0.7"/>
+  <circle cx="490" cy="540" r="2.5" fill="#ff4d5a" opacity="0.8"/>
+</svg>
